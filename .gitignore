@@ -1,0 +1,17 @@
+# مفتاح توقيع التطبيق ومخرجات البناء — مش منشورة ومش المفروض تتنشر
+*.keystore
+*.jks
+*.p12
+keystore.properties
+local.properties
+
+# مخرجات بناء أندرويد
+build/
+.gradle/
+app/build/
+*.aar
+
+# ملفات النظام والمحرر
+.DS_Store
+Thumbs.db
+*.swp
