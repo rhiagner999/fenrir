@@ -1,0 +1,8 @@
+{
+  "targets": [
+    { "host": "rafiq-nursing.com", "note": "موقعي", "added_at": 0 },
+    { "host": "example.com", "note": "هدف تجريبي", "added_at": 0 },
+    { "host": "scanme.nmap.org", "note": "هدف مخصص للتدريب من مشروع nmap", "added_at": 0 }
+  ],
+  "limits": { "min_seconds_between_scans": 10, "max_scans_per_hour": 20 }
+}
