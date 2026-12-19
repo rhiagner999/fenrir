@@ -7,7 +7,7 @@
 **فحص أمني بالعربي. تكتب الهدف، تختار النوع، وتطلع بتقرير: كل ثغرة، ليه مهمة، وإزاي تتصلّح.**
 
 <p align="center">
-  <img alt="version" src="https://img.shields.io/badge/version-1.1-000000?style=flat-square">
+  <img alt="version" src="https://img.shields.io/badge/version-1.2-000000?style=flat-square">
   <img alt="targets" src="https://img.shields.io/badge/targets-6-000000?style=flat-square">
   <img alt="platform" src="https://img.shields.io/badge/platform-Android%20%C2%B7%20Web-000000?style=flat-square">
   <img alt="language" src="https://img.shields.io/badge/report-%D8%B9%D8%B1%D8%A8%D9%8A-000000?style=flat-square">
@@ -47,6 +47,19 @@
   <img src="screenshots/kind-api.png" width="49%" alt="فحص API">
   <img src="screenshots/kind-mail.png" width="49%" alt="فحص بريد ونطاق">
 </p>
+
+---
+
+## الجديد في 1.2
+
+| | |
+|---|---|
+| **تنبيهات** | الفحص المجدول لما يلاقي خطر جديد عالي أو حرج بيبعتلك تلجرام: الهدف، الثغرة، والدرجة، ولينك التقرير. مفيش جديد؟ مفيش رسالة. |
+| **تقرير PDF** | ملف واحد جاهز تبعته لأي حد: هوية فينرير، عربي، الدرجة، الثغرات، والإصلاحات. من غير أي أداة على جهازك. |
+| **اللي اتغير** | كل فحص بيتقارن باللي قبله **من نفس النوع**: إيه الجديد، إيه اللي اتصلح، وإيه اللي مستواه اتغير. |
+| **OWASP Top 10** | درجة لكل باب من العشرة، وتعرف أضعف نقطة عندك فين. |
+| **فحص مجموعة** | تحط قايمة أهداف، تتفحص ورا بعضها، وتطلعلك خلاصة واحدة. |
+| **دومينات شبه اسمك** | الأسماء اللي ممكن حد يستخدمها عشان يضحك على طلبتك، والمسجّل منها. |
 
 ---
 
