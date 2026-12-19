@@ -1,263 +1,256 @@
-# مِرصاد — فاحص مواقع بالعربي
+# Fenrir · فينرير
 
-مِرصاد بيفحص موقعك بأدوات حقيقية (nmap، nuclei، sqlmap، وفحوصات داخلية)، وبعدين
-بيطلعلك تقرير عربي: إيه المشكلة، ليه مهمة، وإزاي تتصلّح — ومعاها الإعداد الجاهز
-اللي تنسخه وتحطه في السيرفر.
+**An Arabic-first security scanner that runs real tools and explains every finding in plain Arabic — what it is, why it matters, and exactly how to fix it.**
 
-فيه نسختين:
+<p align="center">
+  <img src="assets/hero.png" alt="Fenrir — فاحص أمني بالعربي" width="100%">
+</p>
 
-- **نسخة الويب**: بتشغّل على جهازك أو على سيرفر لينكس بسيط، وتفتحها من المتصفح.
-- **تطبيق أندرويد (فاحص)**: بيفحص من التليفون لوحده، أو بيوصل بنسخة الويب اللي عندك.
+<p align="center">
+  <a href="#install"><img alt="python" src="https://img.shields.io/badge/python-3.9%2B-0b0b0c?style=flat-square&logo=python&logoColor=white"></a>
+  <a href="#license"><img alt="license" src="https://img.shields.io/badge/license-MIT-0b0b0c?style=flat-square"></a>
+  <img alt="deps" src="https://img.shields.io/badge/dependencies-none-0b0b0c?style=flat-square">
+  <img alt="lang" src="https://img.shields.io/badge/%D8%B9%D8%B1%D8%A8%D9%8A-RTL-0b0b0c?style=flat-square">
+  <img alt="version" src="https://img.shields.io/badge/version-1.1-0b0b0c?style=flat-square">
+</p>
 
-<img src="screenshots/01-target.png" width="300" alt="شاشة الهدف في التطبيق">
+<p align="center">
+  <img src="screenshots/web-01-scan.png" width="24%" alt="home">
+  <img src="screenshots/web-02-running.png" width="24%" alt="live scan">
+  <img src="screenshots/web-03-findings.png" width="24%" alt="findings">
+  <img src="screenshots/web-05-schedules.png" width="24%" alt="schedules">
+</p>
 
----
-
-## إزاي الفحص بيمشي من الأول لآخره
-
-1. **تكتب الهدف.** مِرصاد مش بيفحص أي حاجة من نفسه: لازم الموقع يكون في قايمة
-   الأهداف اللي انت ضفتها. لو كتبت دومين مش في القايمة، بيسألك تأكيد واحد
-   («الهدف ده بتاعي أو مصرّح لي باختباره») وبعدها يضيفه ويبدأ.
-2. **تختار فحص كامل ولا سريع**، ولو الموقع فيه صفحات ورا تسجيل دخول تقدر تديله
-   كوكي جلسة أو بيانات فورم — محاولة دخول واحدة بس، والبيانات بتفضل في ذاكرة الفحص
-   ومش بتتخزن ومش بتظهر في التقرير.
-3. **تشوف الفحص بيشتغل لايف**: كل مرحلة بتظهر وهي بتنفذ، وكل سطر من الأدوات
-   (nmap، nuclei، طلبات HTTP، DNS، TLS) بيطلع في الكونسول لحظة ما بيحصل.
-4. **التقرير**: نقاط من 100، وعدد النتائج بالتصنيف (حرجة، عالية، متوسطة، منخفضة،
-   معلومة، سليم).
-5. **كل نتيجة** فيها أربع حاجات: إيه هي، الدليل من الموقع نفسه، ليه مهمة، وإزاي
-   تتصلّح — ومعاها **الإعداد الجاهز** اللي تنسخه بزرار واحد (قاعدة Cloudflare، أو
-   nginx، أو Apache، أو next.config حسب اللي موقعك شغال عليه).
-6. بعد الفحص تقدر **تنزّل التقرير Markdown**، أو تعمل **لينك مشاركة** للقراءة فقط،
-   أو تشغّل **فحص دوري** يقولك إيه اللي اتغير من آخر مرة.
-
-<img src="screenshots/web-01-scan.png" width="260" alt="شاشة البداية في نسخة الويب">
-<img src="screenshots/web-02-running.png" width="260" alt="الفحص اللايف">
-<img src="screenshots/web-03-findings.png" width="260" alt="قائمة النتائج">
+Fenrir wraps nmap, nuclei, sqlmap and its own HTTP/TLS/DNS checks behind one Arabic interface. It runs on your machine, scans only the targets you add yourself, and never stores a password it used to log in.
 
 ---
 
-## بيفحص إيه (15 مرحلة)
+## Why it exists
 
-| المرحلة | الأداة | بتفحص إيه |
+Most security tooling answers in English, in nmap's output format, to someone who already knows what `TLS 1.0 accepted` means. Fenrir answers in Arabic, in the words of the person who owns the site:
+
+> **عالية: ترويسة CSP مش موجودة** — من غيرها أي سكربت يتحقن في الصفحة (XSS) بيشتغل بكل صلاحيات الصفحة، فيقدر يقرا الكوكيز ويسرق الحساب.
+> **إزاي تصلّح:** ابدأ بسياسة `default-src 'self'; object-src 'none'`، وبعدها وسّعها للمصادر اللي بتستخدمها فعلاً.
+
+Every finding carries four things: **إيه ده** (what it is), **الدليل** (the evidence from your own server), **ليه مهم** (why it matters), and **إزاي تصلّح** (how to fix it) — plus a ready-to-paste config block for Cloudflare, nginx, Apache or `next.config`.
+
+---
+
+## Six target types
+
+| Type | What it actually does | Needs |
 |---|---|---|
-| الاتصال والهيدرات | فاحص داخلي | HSTS، CSP، X-Frame-Options، الكوكيز، تحويل HTTP→HTTPS، تسريب إصدار السيرفر |
-| الشهادة والتشفير | TLS handshake | صلاحية الشهادة، الثقة، إصدارات TLS القديمة |
-| الدي إن إس | استعلامات مباشرة | SPF، DMARC، CAA، سيرفرات الأسماء |
-| مسارات مكشوفة | طلبات GET | `.git`، `.env`، نسخ احتياطية، `phpinfo`، `security.txt`… |
-| المنافذ | nmap | أعلى البورتات المفتوحة وأي خدمة مكشوفة على الإنترنت |
-| الثغرات المعروفة | nuclei | misconfiguration وexposures وssl وdns |
-| الدخول والجلسة | فاحص داخلي | دخول واحد بالكوكي أو الفورم، وفحص اللي ورا اللوجين |
-| صفحات الموقع والجلسة | زحف داخلي | صفحات الموقع، ملفات JavaScript، الروابط اللي فيها متغيرات |
-| النطاقات الفرعية | crt.sh وhostsearch | أسماء النطاقات الفرعية اللي بتخص الهدف |
-| تحليل جافاسكريبت | فاحص داخلي | مفاتيح مكشوفة في الكود (Google، AWS، Stripe…)، مسارات داخلية، دومينات خارجية |
-| ملفات ومسارات موسّعة | فاحص داخلي | 35 مسار إضافي بتوقيع محتوى لكل واحد، CORS، TRACE |
-| الخدمات والإصدارات | nmap -sV | إصدارات الخدمات، وإصدارات وقفت دعمها، وخدمات بترد من غير باسورد |
-| ثغرات معروفة بالإصدار | nuclei (تمبليتس CVE) | مطابقة CVE على الإصدارات اللي اتكشفت، بدليل من الهدف نفسه |
-| فحص الحقن | sqlmap | حقن SQL على المتغيرات اللي في صفحات الموقع (level 1، risk 1، boolean/error بس) |
-| إثبات الثغرة | إعادة طلب واحد | كل نتيجة HTTP بتتعاد مرة واحدة للتأكد إنها لسه موجودة |
+| **موقع (site)** | Headers, cookies, HTTPS redirect, TLS chain, DNS, 11 sensitive paths, nmap ports, nuclei templates, optional login and crawl behind it, JS secret analysis, subdomains, version CVEs, sqlmap injection checks, and a single-request proof per HTTP finding | nothing extra |
+| **سيرفر / IP** | `nmap -sT -sV` per port, then CVE matching for every detected service version against the NVD API (circl.lu as fallback) | `nmap` |
+| **تطبيق أندرويد (APK)** | Parses the binary `AndroidManifest.xml` itself (no aapt): package, version, dangerous permissions, network-security policy. Then scans dex/xml/js inside the package for hardcoded keys, JWTs, private keys and cleartext endpoints | nothing extra |
+| **API** | Unauthenticated access per endpoint, BOLA/IDOR by replaying one identity's token against another's object, rate limiting by timed burst, API security headers | nothing extra |
+| **تسريب أسرار** | Clones a repo or takes an archive, then scans every text file for provider keys, private keys, JWTs, passwords and `.env` files | `git` for repos |
+| **بريد ونطاق** | SPF, DKIM selector probing, DMARC policy, forgotten subdomains from crt.sh, and ports that should never be public on a mail domain | `dig`, `nmap` |
 
-**فحص سريع** بيشغّل أول 6 مراحل بس (من غير الأدوات العميقة)، و**فحص كامل** بيشغّل
-الـ15 كلهم.
+Everything is optional except Python: if `nmap`, `nuclei`, `dig` or `git` are missing, the affected phase logs it and the scan finishes with the rest.
+
+<p align="center">
+  <img src="screenshots/kind-server.png" width="19%" alt="server">
+  <img src="screenshots/kind-apk.png" width="19%" alt="apk">
+  <img src="screenshots/kind-api.png" width="19%" alt="api">
+  <img src="screenshots/kind-secrets.png" width="19%" alt="secrets">
+  <img src="screenshots/kind-mail.png" width="19%" alt="mail">
+</p>
 
 ---
 
-## اللي مِرصاد مش بيعمله
-
-- مفيش تخمين باسورد، ولا hydra، ولا رفع شل، ولا أي حاجة بتفضل على الهدف.
-- مفيش كتابة على الهدف: sqlmap بيشتغل من غير `--dump` ولا `--os-shell` ولا رفع أو
-  قراءة ملفات — الكود بيرفض الأعلام دي قبل التشغيل.
-- مفيش DoS: ميزانية طلبات، تزامن محدود، وحد زمني لكل مرحلة.
-- مفيش فحص لشبكة داخلية، ومفيش فحص لأي هدف مش في القايمة.
-- مش بديل عن مراجعة الكود. الفحص ده بيشوف الظاهر من بره بس.
-
-### حدود لازم تعرفها
-
-- مطابقة الـCVE بتحصل بالتمبليتس وبس، وبتشتغل لما يكون فيه إصدار خدمة اتكشف. لو
-  مفيش إصدار (زي موقع ثابت على Cloudflare)، المرحلة بتتخطى وبتقول كده في اللوج —
-  مش بتدّعي إنها فحصت.
-- sqlmap بيوقف أول ما يتأكد من الحقن، مش بيكمل تعداد.
-- على استضافة بطيئة، مرحلة CVE ممكن توصل حدها الزمني قبل ما تخلص كل التمبليتس.
-
----
-
-## الفحص الدوري وتغيّر النتائج
-
-تقدر تخلي مِرصاد يفحص الهدف كل مدة (أقل مدة 15 دقيقة). كل فحص دوري بيتقارن
-بالفحص اللي قبله، والتقرير بيوريك بلوك **«اللي اتغير من آخر فحص»**: نتايج جديدة،
-ونتايج اتصلحت. ولو السيرفر كان مقفول في معاده، بيعدّ الفحص ده **فات** ويقولك كام
-فحص فات — من غير ما يدّعي إنه اشتغل.
-
-<img src="screenshots/web-05-schedules.png" width="260" alt="الفحص الدوري">
-
-## لينك مشاركة للقراءة فقط
-
-زرار «شارك التقرير» بيعمل لينك بيوصل لتقرير ثابت من غير مفتاح الدخول، ومفيهوش أي
-طريق يرجع منه لنسخة الويب. اللينك بيعيش 7 أيام افتراضيًا (أو من غير انتهاء لو
-اخترت كده)، وتقدر تلغيه في أي وقت فيبقى 404. وكل المفاتيح والقيم الحساسة بتتقنّع
-جوه اللينك: `***REDACTED***`، حتى لو كانت جوه هيدر أو قايمة متداخلة.
-
-<img src="screenshots/web-06-share.png" width="260" alt="لينك المشاركة">
-
----
-
-## التطبيق على الموبايل (فاحص 1.3)
-
-📱 **[نزّل الـAPK](apk/fahis-1.3.apk)** (265 كيلوبايت)
-
-- الاسم: **فاحص** — نسخة 1.3، الحزمة `com.fahis.app`، بيشتغل على أندرويد 5.0 وأحدث.
-- الأذونات: الإنترنت وحالة الشبكة بس (`INTERNET` و`ACCESS_NETWORK_STATE`).
-- **من غير أي سيرفر**: أول ما تفتحه بيقدر يفحص من التليفون لوحده. مفيش مفتاح ولا
-  لينك سيرفر جواه.
-- **وضع السيرفر**: لو عندك نسخة ويب شغالة، تحط لينكها والمفتاح في شاشة الإعدادات،
-  والتطبيق يستخدمها. لو ناقص حاجة، بيقولك.
-- بيسيب آخر 20 فحص على التليفون، وتقدر تطلع التقرير PDF من شيت الطباعة بتاع أندرويد.
-- الفحص الدوري ولينكات المشاركة في نسخة الويب، مش في التطبيق.
-
-**التركيب:** نزّل الـAPK من اللينك فوق، وافتحه من التحميلات. أندرويد هيسألك تسمح
-بالتثبيت من المصدر ده (الإعدادات ← تطبيقات ← تثبيت تطبيقات غير معروفة)، وبعدها
-ثبّت. التطبيق موقّع، والتحديثات بتتثبت فوق بعضها من غير ما تمسح بياناتك.
-
-<table>
-<tr>
-<td><img src="screenshots/01-target.png" width="200" alt="الهدف"></td>
-<td><img src="screenshots/02-running.png" width="200" alt="الفحص شغال"></td>
-<td><img src="screenshots/03-findings.png" width="200" alt="النتايج"></td>
-</tr>
-<tr>
-<td><img src="screenshots/04-fix.png" width="200" alt="نتيجة وإصلاحها"></td>
-<td><img src="screenshots/05-settings.png" width="200" alt="الإعدادات"></td>
-<td><img src="screenshots/06-report.png" width="200" alt="التقرير PDF"></td>
-</tr>
-</table>
-
----
-
-## التشغيل على لينكس
-
-### اللي محتاجه
-
-| الحاجة | ليه | لو مش موجودة |
-|---|---|---|
-| Python 3.9 أو أحدث | السيرفر نفسه | لازم |
-| `nmap` | المنافذ والخدمات والإصدارات | المرحلتين بيتخطوا نفسهم |
-| `nuclei` + التمبليتس | الثغرات المعروفة وCVE | المرحلتين بيتخطوا نفسهم |
-| `sqlmap` | فحص الحقن | المرحلة بتتخطى نفسها |
-
-**مفيش أي `pip install`.** المشروع كله بايثون ستاندرد لايبراري، مفيش أي مكتبة بره.
-
-### تثبيت الأدوات
-
-على Debian وUbuntu:
+## Install
 
 ```bash
-sudo apt update
-sudo apt install -y python3 nmap sqlmap
+git clone https://github.com/rhiagner999/fenrir.git
+cd fenrir
+python3 server.py          # http://127.0.0.1:8000
 ```
 
-على Arch:
+That is the whole install. **No pip, no node, no build step** — the server, the scanners, the store and the UI are Python standard library plus plain HTML/CSS/JS.
+
+Optional tools, which unlock more phases:
 
 ```bash
-sudo pacman -S --needed python nmap sqlmap
-yay -S nuclei-bin nuclei-templates
+sudo apt install -y nmap dnsutils git      # ports, DNS, repo cloning
 ```
 
-nuclei على أي توزيعة (ملف جاهز + التمبليتس الرسمية):
+`nuclei` (single binary, no root):
 
 ```bash
-mkdir -p ~/mirsad-tools && cd ~/mirsad-tools
-curl -L -o nuclei.zip "https://github.com/projectdiscovery/nuclei/releases/latest/download/nuclei_$(curl -s https://api.github.com/repos/projectdiscovery/nuclei/releases/latest | grep -o '"tag_name": "v[^"]*' | cut -d'"' -f4)_linux_amd64.zip"
+mkdir -p ~/fenrir-tools && cd ~/fenrir-tools
+curl -L -o nuclei.zip https://github.com/projectdiscovery/nuclei/releases/latest/download/nuclei_3.11.1_linux_amd64.zip
 unzip -o nuclei.zip && chmod +x nuclei
 curl -L -o tpl.zip https://github.com/projectdiscovery/nuclei-templates/archive/refs/heads/main.zip
 unzip -q -o tpl.zip && mv nuclei-templates-main tpl
 ```
 
-مِرصاد بيدوّر على الأدوات في `PATH` وبعدها في `~/mirsad-tools/`. وتقدر تحدد المسارات
-بنفسك بالمتغيرات اللي تحت.
+Fenrir looks for tools on `PATH`, then in `~/fenrir-tools/`. Override with `NMAP_BIN`, `NUCLEI_BIN`, `NUCLEI_TEMPLATES`, `NMAP_DATADIR`.
 
-### التشغيل
+---
+
+## Quick start
+
+1. Open <http://127.0.0.1:8000>.
+2. Pick a target type, fill the field, press the button.
+3. Watch the live console: every line from nmap, nuclei and the HTTP checks appears as it happens.
+4. Read the report: score out of 100, severity counts, the analyst's summary, then one card per finding.
+
+### From the API instead
 
 ```bash
-cd mirsad
-python3 server.py
+# a site
+curl -s -X POST localhost:8000/api/scans -H 'Content-Type: application/json' \
+  -d '{"target":"example.com","profile":"quick"}'
+
+# a server, specific ports
+curl -s -X POST localhost:8000/api/scans -H 'Content-Type: application/json' \
+  -d '{"kind":"server","target":"example.com","spec":{"host":"example.com","ports":"22,80,443,3306"}}'
+
+# an API with two identities
+curl -s -X POST localhost:8000/api/scans -H 'Content-Type: application/json' \
+  -d '{"kind":"api","target":"api.example.com",
+       "spec":{"base":"https://api.example.com","endpoints":["/v1/me"],
+               "token_a":"<user-a-token>","token_b":"<user-b-token>"}}'
+
+# a repo
+curl -s -X POST localhost:8000/api/scans -H 'Content-Type: application/json' \
+  -d '{"kind":"secrets","target":"repo","spec":{"repo":"https://github.com/user/repo"}}'
+
+# an APK (base64 in the body)
+curl -s -X POST localhost:8000/api/scans -H 'Content-Type: application/json' \
+  -d "{\"kind\":\"apk\",\"target\":\"app.apk\",\"file_b64\":\"$(base64 -w0 app.apk)\"}"
+
+# a mail domain
+curl -s -X POST localhost:8000/api/scans -H 'Content-Type: application/json' \
+  -d '{"kind":"mail","target":"example.com","spec":{"host":"example.com"}}'
 ```
 
-بعدها افتح <http://127.0.0.1:8000>. افتراضيًا السيرفر بيسمع على `127.0.0.1` بس،
-يعني مش متاح من بره الجهاز.
+---
 
-```bash
-python3 server.py --host 0.0.0.0 --port 8000
+## API
+
+| Method | Path | What it does |
+|---|---|---|
+| `GET` | `/api/state` | targets, recent scans, analyst status, limits |
+| `POST` | `/api/targets` | add a target to the allowlist |
+| `DELETE` | `/api/targets?host=` | remove one |
+| `POST` | `/api/scans` | start a scan — `kind`, `target`, `spec`, `file_b64` |
+| `GET` | `/api/scans/<id>` | snapshot: status, percent, score, findings, summary |
+| `GET` | `/api/scans/<id>/stream` | live SSE stream of the scan |
+| `POST` | `/api/scans/<id>/ask` | ask the analyst a question about the report |
+| `POST` | `/api/scans/<id>/stop` | stop a running scan |
+| `GET` | `/api/scans/<id>/report.md` | the report as Markdown |
+| `GET` | `/api/scans` | scan history |
+| `POST` | `/api/shares` | create a read-only share link |
+| `GET` | `/r/<token>` | the shared report (secrets masked) |
+| `POST` | `/api/schedules` | periodic re-scan of a target |
+| `POST` | `/api/tick` | heartbeat that fires due schedules |
+
+---
+
+## Configuration
+
+All configuration is environment variables — no config file to learn.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `HOST` / `PORT` | `127.0.0.1` / `8000` | where the server listens |
+| `FENRIR_KEY` | *(unset)* | if set, every request needs this key (`?key=`, `X-Fenrir-Key`, or `Authorization: Bearer`) |
+| `FENRIR_TICK_TOKEN` | *(unset)* | enables the `/api/tick` heartbeat for scheduled scans |
+| `FENRIR_DEEP_REQUESTS` | `320` | max requests the deep phase may send |
+| `FENRIR_DEEP_SECONDS` | `210` | time budget for the deep phase |
+| `GEMINI_API_KEY` | *(unset)* | free key from Google AI Studio; without it the analyst uses the built-in Arabic rules |
+| `GEMINI_MODEL` | `gemini-2.5-flash` | model name |
+| `NMAP_BIN` / `NUCLEI_BIN` / `NUCLEI_TEMPLATES` / `NMAP_DATADIR` | auto | tool locations |
+
+The old `MIRSAD_*` names and the `X-Mirsad-Key` header still work, so an existing deployment keeps running after the rename.
+
+Targets live in `targets.json`; scans and findings live in SQLite under `data/`.
+
+---
+
+## Security model
+
+Fenrir is built to be pointed at your own things, and it enforces that:
+
+- **Allowlist only.** Nothing is scanned unless it is in `targets.json`. A new host triggers a single confirmation ("الهدف ده بتاعي أو مصرّح لي باختباره") and only then joins the list.
+- **No internal network.** Any hostname resolving to a private, loopback, link-local or reserved address is refused.
+- **Rate limited.** A minimum gap between scans and a cap per hour, enforced server-side.
+- **No exploitation.** No brute force, no sqlmap writes, no file uploads. Injection checks run at `level 1, risk 1` with boolean/error only. Every HTTP finding is proven with exactly one extra request.
+- **Credentials stay in memory.** A login used for an authenticated scan lives in the scan's memory, is never written to disk, and is masked out of reports and share links.
+- **Local by default.** Binds `127.0.0.1`. If you expose it, set `FENRIR_KEY` — the key gate is what protects it.
+
+---
+
+## How it works
+
+```
+target ──▶ guard (allowlist, private-IP check, rate limit)
+        ──▶ engine phase runner
+              ├─ web / tls / dns / paths   (built-in checks)
+              ├─ nmap · nuclei · sqlmap    (external tools, streamed)
+              └─ targets/<kind>.py         (server · apk · api · secrets · mail)
+        ──▶ findings normalized: {severity, title, what, why, fix, evidence}
+        ──▶ analyst (Gemini or local Arabic rules)
+        ──▶ score + report + SSE stream + SQLite history
 ```
 
-كده بقى متاح على الشبكة (وعلى الإنترنت لو السيرفر عليه IP عام). **متعملهوش كده من
-غير مفتاح.**
+Every phase emits events as it runs, which is what the browser renders — the console is the real tool output, not a replayed log.
 
-### المفتاح والإعدادات
+---
 
-| المتغير | بيعمل إيه |
+## Documentation
+
+| | |
 |---|---|
-| `MIRSAD_KEY` | مفتاح الدخول. لو متظبط، كل طلب لازم يبقى معاه `?key=...` أو هيدر `X-Mirsad-Key` (أو `Authorization: Bearer`). من غيره السيرفر مفتوح لأي حد يوصله. |
-| `MIRSAD_TICK_TOKEN` | مفتاح النبضة الخارجية اللي بتخلّي الفحص الدوري يشتغل حتى لو الصفحة مقفولة. |
-| `MIRSAD_DEEP_SECONDS` | أقصى وقت لمراحل الفحص العميق (افتراضي 210 ثانية). |
-| `MIRSAD_DEEP_REQUESTS` | أقصى عدد طلبات في الفحص العميق (افتراضي 320). |
-| `NMAP_BIN` / `NUCLEI_BIN` / `SQLMAP_BIN` | مسار أي أداة مش في `PATH`. |
-| `NUCLEI_TEMPLATES` | مسار التمبليتس (افتراضي `~/mirsad-tools/tpl`). |
-| `GEMINI_API_KEY` | اختياري: يخلّي الملخّص بالذكاء الاصطناعي بدل القواعد العربية الجاهزة. |
-| `HOST` / `PORT` | نفس `--host` و`--port`. |
-
-مثال كامل:
-
-```bash
-export MIRSAD_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')"
-echo "$MIRSAD_KEY"     # احفظه؛ هتحتاجه في التطبيق
-python3 server.py --host 0.0.0.0 --port 8000
-```
-
-بعدها في التطبيق: الإعدادات ← السيرفر `http://IP-السيرفر:8000` ← المفتاح نفسه.
-
-### Docker (اختياري)
-
-المشروع فيه `Dockerfile` جاهز (بيثبّت nmap وsqlmap وnuclei والتمبليتس):
-
-```bash
-docker build -t mirsad .
-docker run -p 8000:8000 -e MIRSAD_KEY=حط-مفتاحك mirsad
-```
+| [Install and run](docs/install.md) | requirements, optional tools, deployment, the key gate |
+| [Target types](docs/target-types.md) | the six kinds, with a request example for each |
+| [API](docs/api.md) | every endpoint, the SSE stream, snapshots, shares, schedules |
+| [Configuration](docs/configuration.md) | env vars, files, the analyst |
+| [Security model](docs/security.md) | allowlist, rate limits, what is never done, what leaves the machine |
+| [Troubleshooting](docs/troubleshooting.md) | the errors you will actually hit |
 
 ---
 
-## الأهداف المسموحة (مهم)
+## Roadmap
 
-مِرصاد مش بيفحص أي حاجة من نفسه. كل موقع لازم يكون في `targets.json`:
-
-```json
-{
-  "targets": [
-    { "host": "example.com", "note": "موقعي" }
-  ],
-  "limits": { "min_seconds_between_scans": 10, "max_scans_per_hour": 20 }
-}
-```
-
-- أي عنوان مش في القايمة بيترفض.
-- أي نطاق بيشاور على عنوان داخلي (127.x، 10.x، 192.168.x، 169.254.x…) بيترفض.
-- فيه حد أقصى لعدد الفحوصات في الساعة.
-
-## الأمان
-
-افحص بس المواقع اللي انت مالكها أو معاك تصريح مكتوب باختبارها. الفحص من غير تصريح
-مش اختبار أمان — ده هجوم، ومسؤوليتك انت. مِرصاد بيقلل الضرر (مفيش استغلال، مفيش
-كتابة، مفيش DoS)، بس ده مش تصريح من حد.
+- [x] Arabic-first UI, RTL, mobile and desktop
+- [x] Live streaming of every tool line
+- [x] Score, severity counts, share links, scheduled re-scans
+- [x] Six target types: site, server, APK, API, secrets, mail
+- [x] Mono Fenrir identity, splash, icon
+- [ ] PDF export alongside Markdown
+- [ ] Signed Android build of the scanner
+- [ ] Team mode: several users, per-user allowlists
 
 ---
 
-## الرخصة
+## License
 
-[MIT](LICENSE) — تقدر تستخدم التطبيق والتوثيق اللي هنا وتعدّلهم وتشاركهم مع ذكر
-المصدر.
+MIT — see [LICENSE](LICENSE).
 
-## ملاحظة عن الريبو
+---
 
-الريبو ده للنسخ والتحديثات والتوثيق: الـAPK، السكرين شوت، وشرح التشغيل. **الكود
-المصدري مش منشور هنا**، ومفتاح توقيع التطبيق مش منشور — عشان كده محدش يقدر يبني
-نسخة يقول إنها النسخة الرسمية.
+<div dir="rtl">
+
+## بالعربي
+
+**فينرير** فاحص أمني بالعربي، بيشغّل أدوات حقيقية (nmap، nuclei، sqlmap وفحوصات داخلية) وبيشرح كل نتيجة بالعربي: إيه هي، ليه مهمة، وإزاي تتصلّح — ومعاها الإعداد الجاهز اللي تنسخه وتحطه في السيرفر.
+
+**ستة أنواع من الأهداف:** موقع، سيرفر أو IP، تطبيق أندرويد (APK)، API، تسريب أسرار، وبريد ونطاق.
+
+**التشغيل:**
+
+```bash
+git clone https://github.com/rhiagner999/fenrir.git && cd fenrir
+python3 server.py      # http://127.0.0.1:8000
+```
+
+مفيش أي مكتبات تتنزّل: بايثون بس. و`nmap` و`nuclei` و`dig` و`git` اختيارية — لو مش موجودة الفحص بيكمل من غيرها.
+
+**الأمان:** مفيش فحص لأي هدف مش مضافه بنفسك، مفيش عناوين داخلية، مفيش استغلال ثغرات ولا تخمين باسورد، وفيه حد لعدد الفحوصات في الساعة. البيانات اللي بتستخدمها للدخول على موقع بتفضل في ذاكرة الفحص بس.
+
+**المحلل:** بيكتب ملخّص عربي بالذكاء الاصطناعي لو حطيت مفتاح Gemini مجاني، ولو مش موجود بيكتب نفس الملخّص بقواعد عربية مكتوبة بإيد.
+
+</div>
