@@ -166,7 +166,7 @@ nuclei على أي توزيعة (ملف جاهز + التمبليتس الرسم
 
 ```bash
 mkdir -p ~/mirsad-tools && cd ~/mirsad-tools
-curl -L -o nuclei.zip "https://github.com/projectdiscovery/nuclei/releases/latest/download/nuclei_$(curl -s https://api.github.com/repos/projectdiscovery/nuclei/releases/latest | grep -o '\"tag_name\": \"v[^\"]*' | cut -d'\"' -f4)_linux_amd64.zip"
+curl -L -o nuclei.zip "https://github.com/projectdiscovery/nuclei/releases/latest/download/nuclei_$(curl -s https://api.github.com/repos/projectdiscovery/nuclei/releases/latest | grep -o '"tag_name": "v[^"]*' | cut -d'"' -f4)_linux_amd64.zip"
 unzip -o nuclei.zip && chmod +x nuclei
 curl -L -o tpl.zip https://github.com/projectdiscovery/nuclei-templates/archive/refs/heads/main.zip
 unzip -q -o tpl.zip && mv nuclei-templates-main tpl
