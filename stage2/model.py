@@ -1,4 +1,4 @@
-"""Core data types for the Mirsad stage-2 checks.
+"""Core data types for the Fenrir stage-2 checks.
 
 Rules of engagement (hard-coded, not configurable):
   * A check may only request a host that Scope.authorize returns True for. That
