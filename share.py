@@ -74,17 +74,17 @@ def render(snap: Dict, token: str) -> str:
         "<!doctype html><html dir=\"rtl\" lang=\"ar\"><head><meta charset=\"utf-8\">",
         "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
         "<meta name=\"robots\" content=\"noindex,nofollow\">",
-        "<title>تقرير مِرصاد — %s</title>" % _e(snap.get("target")),
+        "<title>تقرير فينرير — %s</title>" % _e(snap.get("target")),
         "<style>%s</style></head><body><div class=\"wrap\">" % CSS,
         "<div class=\"banner\">نسخة مشتركة للقراءة فقط. القيم الحساسة مخفية هنا، "
-        "والمفتاح بتاع مِرصاد مش موجود في اللينك ده.</div>",
-        "<h1>تقرير مِرصاد — %s</h1>" % _e(snap.get("target")),
+        "والمفتاح بتاع فينرير مش موجود في اللينك ده.</div>",
+        "<h1>تقرير فينرير — %s</h1>" % _e(snap.get("target")),
         "<div class=\"sub\">%s · لينك مشترك</div>" % _e(_when(snap.get("started_at"))),
     ]
     if rec.get("added_at"):
         parts.append("<div class=\"sub\">الهدف في القايمة من %s · %s</div>" % (
             _e(_when(rec["added_at"])),
-            "من شاشة مِرصاد" if (rec.get("added_by") or "app") == "app" else _e(rec.get("added_by"))))
+            "من شاشة فينرير" if (rec.get("added_by") or "app") == "app" else _e(rec.get("added_by"))))
     parts.append("<div class=\"head\"><div class=\"score\">%s<small>/100</small></div><div class=\"counts\">" % _e(score))
     for sev in ("critical", "high", "medium", "low", "info", "good"):
         n = counts.get(sev, 0)
@@ -108,7 +108,7 @@ def render(snap: Dict, token: str) -> str:
             parts.append("<div class=\"ev\">%s</div>" % _e(f.get("evidence")))
         parts.append("</div>")
 
-    parts.append("<div class=\"foot\">تقرير من مِرصاد. الفحص بيشوف الظاهر من بره بس، "
+    parts.append("<div class=\"foot\">تقرير من فينرير. الفحص بيشوف الظاهر من بره بس، "
                  "ومش بديل عن مراجعة كود. الرابط ده مقفول بمفتاحه الخاص وممكن يتلغي في أي وقت."
                  "</div></div></body></html>")
     return "".join(parts)

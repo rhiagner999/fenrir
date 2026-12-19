@@ -83,7 +83,7 @@ class Guard:
         if not allowed:
             raise GuardError(
                 "الموقع ده مش في قايمة الأهداف. ضيفه الأول من شاشة الأهداف. "
-                "مِرصاد مبيفحصش أي حاجة مش انت ضفتها بنفسك."
+                "فينرير مبيفحصش أي حاجة مش انت ضفتها بنفسك."
             )
         ok, ips = public_addresses(host)
         if not ok:
@@ -145,5 +145,5 @@ def public_addresses(host):
         if (addr.is_private or addr.is_loopback or addr.is_link_local
                 or addr.is_reserved or addr.is_multicast or addr.is_unspecified):
             return False, ("النطاق ده بيشاور على عنوان داخلي (%s). "
-                           "مِرصاد مبيلمسش الشبكة الداخلية." % ip)
+                           "فينرير مبيلمسش الشبكة الداخلية." % ip)
     return True, ips

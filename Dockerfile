@@ -1,4 +1,4 @@
-# مِرصاد — صورة التشغيل على سيرفر لينكس
+# فينرير — صورة التشغيل على سيرفر لينكس
 FROM python:3.11-slim
 
 ENV PYTHONUNBUFFERED=1 \
@@ -27,8 +27,8 @@ RUN set -eux; \
     nuclei -update-templates -silent || true
 
 WORKDIR /app
-COPY mirsad.tar.gz /app/mirsad.tar.gz
-RUN tar -xzf /app/mirsad.tar.gz --strip-components=1 -C /app && rm /app/mirsad.tar.gz
+COPY fenrir.tar.gz /app/fenrir.tar.gz
+RUN tar -xzf /app/fenrir.tar.gz --strip-components=1 -C /app && rm /app/fenrir.tar.gz
 
 EXPOSE 8000
 CMD ["python3", "server.py"]

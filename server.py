@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""مِرصاد — سيرفر محلي. بايثون ستاندرد لايبراري بس، من غير أي pip install.
+"""فينرير — سيرفر محلي. بايثون ستاندرد لايبراري بس، من غير أي pip install.
 
     python3 server.py            # http://127.0.0.1:8000
     python3 server.py --port 9000
@@ -196,7 +196,7 @@ class Handler(BaseHTTPRequestHandler):
         key = self._access_key()
         if not key:
             return True
-        given = (self.headers.get("X-Fenrir-Key") or self.headers.get("X-Mirsad-Key") or "").strip()
+        given = (self.headers.get("X-Fenrir-Key") or self.headers.get("X-Fenrir-Key") or "").strip()
         if not given:
             a = (self.headers.get("Authorization") or "").strip()
             if a.lower().startswith("bearer "):
@@ -207,7 +207,7 @@ class Handler(BaseHTTPRequestHandler):
         if not given:
             given = self._cookie_key()
         ok = bool(given) and hmac.compare_digest(given, key)
-        if ok and qk and not (self.headers.get("X-Fenrir-Key") or self.headers.get("X-Mirsad-Key") or "").strip():
+        if ok and qk and not (self.headers.get("X-Fenrir-Key") or self.headers.get("X-Fenrir-Key") or "").strip():
             rest = {k: v[0] for k, v in q.items() if k != "key"}
             loc = u.path + (("?" + urlencode(rest)) if rest else "")
             self.send_response(302)
@@ -518,7 +518,7 @@ class Handler(BaseHTTPRequestHandler):
         token = (os.environ.get("FENRIR_TICK_TOKEN") or os.environ.get("MIRSAD_TICK_TOKEN") or "").strip()
         if not token:
             return self._json({"error": "النبضة مش مفعّلة على السيرفر ده."}, 404)
-        given = (self.headers.get("X-Fenrir-Tick") or self.headers.get("X-Mirsad-Tick") or "").strip()
+        given = (self.headers.get("X-Fenrir-Tick") or self.headers.get("X-Fenrir-Tick") or "").strip()
         if not given:
             given = (parse_qs(urlparse(self.path).query).get("tick") or [""])[0]
         if not given or not hmac.compare_digest(given, token):
@@ -568,7 +568,7 @@ def _target_line(snap):
         return snap.get("target") or "—"
     when = (time.strftime("%Y-%m-%d %H:%M", time.localtime(rec["added_at"]))
             if rec.get("added_at") else "—")
-    who = "من شاشة مِرصاد" if (rec.get("added_by") or "app") == "app" else rec.get("added_by")
+    who = "من شاشة فينرير" if (rec.get("added_by") or "app") == "app" else rec.get("added_by")
     line = "%s · في القايمة من %s · %s" % (snap.get("target"), when, who)
     if rec.get("just_added"):
         line += " · اتضاف مع الفحص ده بعد تأكيد المالك"
