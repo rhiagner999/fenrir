@@ -99,13 +99,14 @@
 العربية اللي في المتصفح. الشغل اللي بيتعمل على جهازك بيتنفّذ جوه البرنامج، والشغل السيرفري
 (فحص المواقع والمراقبة) بيمر على نفس حساب فينرير بالمفتاح.
 
-**نزّل النسخة 0.2:**
+**نزّل النسخة 0.3:**
 
-- [لينكس 64-bit](https://github.com/rhiagner999/fenrir/releases/download/v0.2.0/fenrir-desktop-linux-x86_64) — مبني على GitHub Actions.
-- [ويندوز 64-bit](https://github.com/rhiagner999/fenrir/releases/download/v0.2.0/fenrir-desktop-windows-x86_64.exe) — مبني على Actions، **متجربش على ويندوز حقيقي**.
-- [صورة من جوه النافذة](https://github.com/rhiagner999/fenrir/releases/download/v0.2.0/fenrir-window-linux.png) — البرنامج صوّر نفسه في البناء.
+- [لينكس 64-bit](https://github.com/rhiagner999/fenrir/releases/download/v0.3.0/fenrir-desktop-linux-x86_64) — مبني على GitHub Actions.
+- [ويندوز 64-bit](https://github.com/rhiagner999/fenrir/releases/download/v0.3.0/fenrir-desktop-windows-x86_64.exe) — مبني على Actions، **متجربش على ويندوز حقيقي**.
+- [صورة من جوه النافذة](https://github.com/rhiagner999/fenrir/releases/download/v0.3.0/fenrir-window-linux.png) — البرنامج صوّر نفسه في البناء.
 
-**الواجهة:** أربع تابات — الجهاز، APK، الموقع، الفحص. البرنامج بيفتح سيرفر محلي على `127.0.0.1`
+**الواجهة:** أربع تابات — كمبيوترك، تطبيق APK، موقع، الإعدادات. لكل فحص ثلاث حالات: فاضي، شغال، وخلص.
+النتيجة بتعرض الدرجة في دايرة وعدد كل مستوى خطورة، وكل نتيجة في كارت بتفاصيلها ورا سهم يتفتح. البرنامج بيفتح سيرفر محلي على `127.0.0.1`
 وبيعرض نفس الصفحة في النافذة، أو في المتصفح لو حبيت.
 
 ```
