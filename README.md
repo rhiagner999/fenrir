@@ -100,8 +100,8 @@
 
 **نزّل النسخة:**
 
-- [ويندوز 64-bit](https://github.com/rhiagner999/fenrir/releases/latest/download/fenrir-desktop-windows-x86_64.exe) — مبني على GitHub Actions، **متجربش على ويندوز حقيقي**.
-- [لينكس 64-bit](https://github.com/rhiagner999/fenrir/releases/latest/download/fenrir-desktop-linux-x86_64) — مبني على Actions ومتجرّب فعليًا.
+- [ويندوز 64-bit](https://github.com/rhiagner999/fenrir/releases/download/v0.1.0/fenrir-desktop-windows-x86_64.exe) — مبني على GitHub Actions، **متجربش على ويندوز حقيقي**.
+- [لينكس 64-bit](https://github.com/rhiagner999/fenrir/releases/download/v0.1.0/fenrir-desktop-linux-x86_64) — مبني على Actions ومتجرّب فعليًا.
 
 ```
 fenrir-desktop local              فحص الجهاز: النظام والبرامج والبورتات والإعدادات
