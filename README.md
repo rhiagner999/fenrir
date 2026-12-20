@@ -99,11 +99,11 @@
 العربية اللي في المتصفح. الشغل اللي بيتعمل على جهازك بيتنفّذ جوه البرنامج، والشغل السيرفري
 (فحص المواقع والمراقبة) بيمر على نفس حساب فينرير بالمفتاح.
 
-**نزّل النسخة 0.4.2:**
+**نزّل النسخة 0.4.3:**
 
-- [لينكس 64-bit](https://github.com/rhiagner999/fenrir/releases/download/v0.4.2/fenrir-desktop-linux-x86_64) — مبني على GitHub Actions.
-- [ويندوز 64-bit](https://github.com/rhiagner999/fenrir/releases/download/v0.4.2/fenrir-desktop-windows-x86_64.exe) — مبني على Actions، **متجربش على ويندوز حقيقي**.
-- [صورة من جوه النافذة](https://github.com/rhiagner999/fenrir/releases/download/v0.4.2/fenrir-window-linux.png) — البرنامج صوّر نفسه في البناء.
+- [لينكس 64-bit](https://github.com/rhiagner999/fenrir/releases/download/v0.4.3/fenrir-desktop-linux-x86_64) — مبني على GitHub Actions.
+- [ويندوز 64-bit](https://github.com/rhiagner999/fenrir/releases/download/v0.4.3/fenrir-desktop-windows-x86_64.exe) — مبني على Actions، **متجربش على ويندوز حقيقي**.
+- [صورة من جوه النافذة](https://github.com/rhiagner999/fenrir/releases/download/v0.4.3/fenrir-window-linux.png) — البرنامج صوّر نفسه في البناء.
 
 **الشكل:** أبيض على أسود، من غير ألوان. عنوان كبير بيقول الحكم بالكلام، ونتايج مرقّمة بفواصل رفيعة ومساحات واسعة.
 الخطورة معروضة بمربع مليان أو نص أو فاضي ومعاها الكلمة، مش بلون.
